@@ -169,6 +169,7 @@
     border-color: var(--primary-light);
     box-shadow: 0 0 0 3px rgba(36,113,163,0.12);
   }
+  textarea { resize: vertical; min-height: 70px; }
   select { cursor: pointer; }
   optgroup { font-weight: 700; color: var(--primary); }
 
@@ -189,6 +190,28 @@
   .test-badge { font-family: 'Sarabun', sans-serif; font-size: 14px; font-weight: 600; padding: 4px 14px; border-radius: 20px; }
   .test-body { padding: 16px 20px; }
 
+  /* ── เครื่องมือ/ยี่ห้อ row ── */
+  .instrument-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0 12px;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 4px;
+  }
+  .instrument-row .instrument-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .instrument-row input {
+    flex: 1;
+  }
+
   .result-row {
     display: grid;
     grid-template-columns: 110px 1fr 1fr 1fr;
@@ -199,6 +222,11 @@
   }
   .result-row:first-child { border-top: none; }
   .result-label { font-size: 13px; font-weight: 700; color: var(--text-muted); padding-top: 28px; padding-left: 4px; }
+
+  /* HCT: ไม่มี lot/exp ปรับ grid */
+  .result-row.hct-row {
+    grid-template-columns: 110px 1fr 1fr;
+  }
 
   .level-l1 {
     display: inline-block;
@@ -336,11 +364,13 @@
 
   @media (max-width: 650px) {
     .result-row { grid-template-columns: 1fr 1fr; }
+    .result-row.hct-row { grid-template-columns: 1fr 1fr; }
     .result-label { grid-column: span 2; padding-top: 4px; }
     .submit-bar { justify-content: center; }
     .header { flex-direction: column; align-items: flex-start; }
     .header-right { flex-direction: row; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .header-org-text { text-align: right; }
+    .instrument-row { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
@@ -384,134 +414,50 @@
           <select id="agency">
             <option value="">-- เลือกหน่วยงาน --</option>
             <optgroup label="อำเภอเมือง">
-              <option>รพ.สต.วัดประดู่</option>
-              <option>รพ.สต.บ้านใหม่พัฒนา</option>
-              <option>รพ.สต.บางใบไม้</option>
-              <option>รพ.สต.บางไทร</option>
-              <option>รพ.สต.บางโพธิ์</option>
-              <option>รพ.สต.บางกุ้ง</option>
-              <option>รพ.สต.คลองฉนาก</option>
-              <option>รพ.สต.คลองน้อย (เมือง)</option>
+              <option>รพ.สต.วัดประดู่</option><option>รพ.สต.บ้านใหม่พัฒนา</option><option>รพ.สต.บางใบไม้</option><option>รพ.สต.บางไทร</option><option>รพ.สต.บางโพธิ์</option><option>รพ.สต.บางกุ้ง</option><option>รพ.สต.คลองฉนาก</option><option>รพ.สต.คลองน้อย (เมือง)</option>
             </optgroup>
             <optgroup label="อำเภอกาญจนดิษฐ์">
-              <option>รพ.สต.ตะเคียนทอง</option>
-              <option>รพ.สต.ท่าทองใหม่</option>
-              <option>รพ.สต.ท่าทอง</option>
-              <option>รพ.สต.ทุ่งกง</option>
-              <option>รพ.สต.ทุ่งรัง</option>
-              <option>รพ.สต.กรูด</option>
-              <option>รพ.สต.ช้างขวา</option>
-              <option>รพ.สต.บ้านหัวหมากล่าง</option>
-              <option>รพ.สต.บ้านกงตาก</option>
-              <option>รพ.สต.หมู่บ้านตัวอย่าง</option>
-              <option>รพ.สต.ท่าอุแท</option>
-              <option>รพ.สต.บ้านวังไทร</option>
-              <option>รพ.สต.ป่าร่อน</option>
-              <option>รพ.สต.พลายวาส</option>
+              <option>รพ.สต.ตะเคียนทอง</option><option>รพ.สต.ท่าทองใหม่</option><option>รพ.สต.ท่าทอง</option><option>รพ.สต.ทุ่งกง</option><option>รพ.สต.ทุ่งรัง</option><option>รพ.สต.กรูด</option><option>รพ.สต.ช้างขวา</option><option>รพ.สต.บ้านหัวหมากล่าง</option><option>รพ.สต.บ้านกงตาก</option><option>รพ.สต.หมู่บ้านตัวอย่าง</option><option>รพ.สต.ท่าอุแท</option><option>รพ.สต.บ้านวังไทร</option><option>รพ.สต.ป่าร่อน</option><option>รพ.สต.พลายวาส</option>
             </optgroup>
             <optgroup label="อำเภอดอนสัก">
-              <option>รพ.สต.บ้านเกาะนกเภา</option>
-              <option>รพ.สต.บ้านศรีไชยคราม</option>
-              <option>รพ.สต.ปากแพรก</option>
-              <option>รพ.สต.บ้านใน</option>
+              <option>รพ.สต.บ้านเกาะนกเภา</option><option>รพ.สต.บ้านศรีไชยคราม</option><option>รพ.สต.ปากแพรก</option><option>รพ.สต.บ้านใน</option>
             </optgroup>
             <optgroup label="อำเภอไชยา">
-              <option>รพ.สต.บ้านยางโพรง</option>
-              <option>รพ.สต.เวียง</option>
-              <option>รพ.สต.ทุ่ง</option>
-              <option>รพ.สต.พุมเรียง</option>
-              <option>รพ.สต.เลม็ด</option>
+              <option>รพ.สต.บ้านยางโพรง</option><option>รพ.สต.เวียง</option><option>รพ.สต.ทุ่ง</option><option>รพ.สต.พุมเรียง</option><option>รพ.สต.เลม็ด</option>
             </optgroup>
             <optgroup label="อำเภอท่าชนะ">
-              <option>รพ.สต.บ้านส้มปัง</option>
-              <option>รพ.สต.บ้านท่าไท</option>
-              <option>รพ.สต.คลองพา</option>
-              <option>รพ.สต.ประสงค์</option>
-              <option>รพ.สต.บ้านประสงค์</option>
-              <option>รพ.สต.บ้านคลองรอก</option>
-              <option>รพ.สต.สมอทอง</option>
-              <option>รพ.สต.คันธุลี</option>
-              <option>รพ.สต.บ้านปากกิ่ว</option>
-              <option>รพ.สต.วัง</option>
-              <option>รพ.สต.บ้านคลองโสด</option>
+              <option>รพ.สต.บ้านส้มปัง</option><option>รพ.สต.บ้านท่าไท</option><option>รพ.สต.คลองพา</option><option>รพ.สต.ประสงค์</option><option>รพ.สต.บ้านประสงค์</option><option>รพ.สต.บ้านคลองรอก</option><option>รพ.สต.สมอทอง</option><option>รพ.สต.คันธุลี</option><option>รพ.สต.บ้านปากกิ่ว</option><option>รพ.สต.วัง</option><option>รพ.สต.บ้านคลองโสด</option>
             </optgroup>
             <optgroup label="อำเภอคีรีรัฐนิคม">
-              <option>รพ.สต.ท่ากระดาน</option>
-              <option>รพ.สต.ถ้ำสิงขร</option>
-              <option>รพ.สต.บ้านย่านมะปราง</option>
-              <option>รพ.สต.บ้านย่านยาว</option>
+              <option>รพ.สต.ท่ากระดาน</option><option>รพ.สต.ถ้ำสิงขร</option><option>รพ.สต.บ้านย่านมะปราง</option><option>รพ.สต.บ้านย่านยาว</option>
             </optgroup>
             <optgroup label="อำเภอบ้านตาขุน">
-              <option>รพ.สต.เขาพัง</option>
-              <option>รพ.สต.บ้านปากน้ำ</option>
-              <option>รพ.สต.วังขุม</option>
+              <option>รพ.สต.เขาพัง</option><option>รพ.สต.บ้านปากน้ำ</option><option>รพ.สต.วังขุม</option>
             </optgroup>
             <optgroup label="อำเภอพนม">
-              <option>รพ.สต.บางสาน</option>
-              <option>รพ.สต.พนม</option>
-              <option>รพ.สต.ควนพน</option>
-              <option>รพ.สต.คลองชะอุ่น</option>
-              <option>รพ.สต.บ้านเขานาใน</option>
-              <option>รพ.สต.บ้านสองพี่น้อง</option>
-              <option>รพ.สต.คลองศก</option>
+              <option>รพ.สต.บางสาน</option><option>รพ.สต.พนม</option><option>รพ.สต.ควนพน</option><option>รพ.สต.คลองชะอุ่น</option><option>รพ.สต.บ้านเขานาใน</option><option>รพ.สต.บ้านสองพี่น้อง</option><option>รพ.สต.คลองศก</option>
             </optgroup>
             <optgroup label="อำเภอท่าฉาง">
-              <option>รพ.สต.เขาถ่าน</option>
-              <option>รพ.สต.เสวียต</option>
-              <option>รพ.สต.ท่าเคย</option>
-              <option>รพ.สต.ปากฉลุย</option>
-              <option>รพ.สต.คลองไทร</option>
+              <option>รพ.สต.เขาถ่าน</option><option>รพ.สต.เสวียต</option><option>รพ.สต.ท่าเคย</option><option>รพ.สต.ปากฉลุย</option><option>รพ.สต.คลองไทร</option>
             </optgroup>
             <optgroup label="อำเภอนาสาร">
-              <option>รพ.สต.ทุ่งเตาใหม่</option>
-              <option>รพ.สต.บ้านปลายน้ำ</option>
-              <option>รพ.สต.ท่าชี</option>
-              <option>รพ.สต.บ้านทุ่งในไร่</option>
-              <option>รพ.สต.ทุ่งเตา</option>
-              <option>รพ.สต.บ้านช่องช้าง</option>
-              <option>รพ.สต.ควนสุบรรณ</option>
-              <option>รพ.สต.บ้านยางอุง</option>
-              <option>รพ.สต.พรุพี</option>
-              <option>รพ.สต.เพิ่มพูนทรัพย์</option>
-              <option>รพ.สต.ควนศรี</option>
-              <option>รพ.สต.คลองปราบ</option>
+              <option>รพ.สต.ทุ่งเตาใหม่</option><option>รพ.สต.บ้านปลายน้ำ</option><option>รพ.สต.ท่าชี</option><option>รพ.สต.บ้านทุ่งในไร่</option><option>รพ.สต.ทุ่งเตา</option><option>รพ.สต.บ้านช่องช้าง</option><option>รพ.สต.ควนสุบรรณ</option><option>รพ.สต.บ้านยางอุง</option><option>รพ.สต.พรุพี</option><option>รพ.สต.เพิ่มพูนทรัพย์</option><option>รพ.สต.ควนศรี</option><option>รพ.สต.คลองปราบ</option>
             </optgroup>
             <optgroup label="อำเภอเคียนซา">
               <option>รพ.สต.บ้านควนกลิ้ง</option>
             </optgroup>
             <optgroup label="อำเภอพระแสง">
-              <option>รพ.สต.ไทรขึง</option>
-              <option>รพ.สต.บ้านบางรูป</option>
-              <option>รพ.สต.หมู่บ้านป่าไม้พระราชประสงค์1</option>
-              <option>รพ.สต.บ้านไสขรบ</option>
-              <option>รพ.สต.สวนป่าพัฒนา</option>
-              <option>รพ.สต.บ้านควนมหาชัย</option>
-              <option>รพ.สต.บ้านเกาะน้อย</option>
+              <option>รพ.สต.ไทรขึง</option><option>รพ.สต.บ้านบางรูป</option><option>รพ.สต.หมู่บ้านป่าไม้พระราชประสงค์1</option><option>รพ.สต.บ้านไสขรบ</option><option>รพ.สต.สวนป่าพัฒนา</option><option>รพ.สต.บ้านควนมหาชัย</option><option>รพ.สต.บ้านเกาะน้อย</option>
             </optgroup>
             <optgroup label="อำเภอพุนพิน">
-              <option>รพ.สต.ท่าสะท้อน</option>
-              <option>รพ.สต.น้ำรอบ</option>
-              <option>รพ.สต.ท่าโรงช้าง</option>
-              <option>รพ.สต.เขาหัวควาย</option>
-              <option>รพ.สต.ศรีวิชัย</option>
-              <option>รพ.สต.หัวเตย</option>
-              <option>รพ.สต.ลีเล็ด</option>
-              <option>รพ.สต.กรูด/พุนพิน</option>
-              <option>รพ.สต.ตะปาน</option>
-              <option>รพ.สต.พุนพิน</option>
-              <option>รพ.สต.หนองไทร</option>
-              <option>รพ.สต.บางมะเดื่อ</option>
-              <option>รพ.สต.มะลวน</option>
-              <option>รพ.สต.บ้านห้วยกรวด</option>
-              <option>รพ.สต.บางเดือน</option>
-              <option>รพ.สต.บางงอน</option>
+              <option>รพ.สต.ท่าสะท้อน</option><option>รพ.สต.น้ำรอบ</option><option>รพ.สต.ท่าโรงช้าง</option><option>รพ.สต.เขาหัวควาย</option><option>รพ.สต.ศรีวิชัย</option><option>รพ.สต.หัวเตย</option><option>รพ.สต.ลีเล็ด</option><option>รพ.สต.กรูด/พุนพิน</option><option>รพ.สต.ตะปาน</option><option>รพ.สต.พุนพิน</option><option>รพ.สต.หนองไทร</option><option>รพ.สต.บางมะเดื่อ</option><option>รพ.สต.มะลวน</option><option>รพ.สต.บ้านห้วยกรวด</option><option>รพ.สต.บางเดือน</option><option>รพ.สต.บางงอน</option>
             </optgroup>
             <optgroup label="อำเภอชัยบุรี">
-              <option>รพ.สต.คลองน้อย (ชัยบุรี)</option>
-              <option>รพ.สต.ชัยบุรี</option>
+              <option>รพ.สต.คลองน้อย (ชัยบุรี)</option><option>รพ.สต.ชัยบุรี</option>
             </optgroup>
           </select>
         </div>
+
         <div class="form-group">
           <label>วันที่รับตัวอย่าง <span class="req">*</span></label>
           <input type="date" id="sampleDate">
@@ -528,15 +474,26 @@
             <option value="ชำรุด/แตกหัก">ชำรุด/แตกหัก</option>
           </select>
         </div>
+
         <div class="form-group">
           <label>ผู้ทำการทดสอบ <span class="req">*</span></label>
           <input type="text" id="tester" placeholder="ชื่อ-สกุล">
+        </div>
+        <!-- ✅ ใหม่: ตำแหน่งผู้ทำการทดสอบ -->
+        <div class="form-group">
+          <label>ตำแหน่งผู้ทำการทดสอบ</label>
+          <input type="text" id="testerPosition" placeholder="เช่น นักวิทยาศาสตร์การแพทย์, เจ้าพนักงานวิทยาศาสตร์การแพทย์">
+        </div>
+        <!-- ✅ ใหม่: หมายเหตุ -->
+        <div class="form-group span2">
+          <label>หมายเหตุ</label>
+          <textarea id="remark" placeholder="บันทึกข้อมูลเพิ่มเติม (ถ้ามี)"></textarea>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- DTX -->
+  <!-- ─────────────────── DTX ─────────────────── -->
   <div class="test-section dtx">
     <div class="test-header">
       <div class="test-name">
@@ -548,6 +505,11 @@
       </label>
     </div>
     <div class="test-body" id="dtxBody">
+      <!-- ✅ ใหม่: ชื่อเครื่องมือ/ยี่ห้อ -->
+      <div class="instrument-row">
+        <span class="instrument-label">🔧 ชื่อเครื่องมือ / ยี่ห้อ</span>
+        <input type="text" id="dtx_instrument" placeholder="เช่น Accu-Chek Active, OneTouch Ultra">
+      </div>
       <div class="result-row">
         <div class="result-label">🔵 Level 1</div>
         <div class="form-group">
@@ -591,7 +553,7 @@
     </div>
   </div>
 
-  <!-- HCT -->
+  <!-- ─────────────────── HCT ─────────────────── -->
   <div class="test-section hct">
     <div class="test-header">
       <div class="test-name">
@@ -603,7 +565,13 @@
       </label>
     </div>
     <div class="test-body" id="hctBody">
-      <div class="result-row">
+      <!-- ✅ ใหม่: ชื่อเครื่องมือ/ยี่ห้อ -->
+      <div class="instrument-row">
+        <span class="instrument-label">🔧 ชื่อเครื่องมือ / ยี่ห้อ</span>
+        <input type="text" id="hct_instrument" placeholder="เช่น Micro-Hematocrit Centrifuge, Hawksley">
+      </div>
+      <!-- ✅ HCT: ไม่มี Lot No./วันหมดอายุ → grid 3 คอลัมน์ -->
+      <div class="result-row hct-row">
         <div class="result-label">🔵 Level 1</div>
         <div class="form-group">
           <div class="level-l1">Level 1</div>
@@ -615,15 +583,8 @@
           <label>Code Name น้ำยา</label>
           <input type="text" id="hct_l1_code" class="code-input" placeholder="เช่น QC-L1-A">
         </div>
-        <div class="form-group">
-          <div class="level-l1">Level 1</div>
-          <label>Lot No. / วันหมดอายุ</label>
-          <input type="text" id="hct_l1_lot" placeholder="Lot No.">
-          <div style="margin-top:6px;"></div>
-          <input type="date" id="hct_l1_exp">
-        </div>
       </div>
-      <div class="result-row">
+      <div class="result-row hct-row">
         <div class="result-label">🟢 Level 2</div>
         <div class="form-group">
           <div class="level-l2">Level 2</div>
@@ -635,18 +596,11 @@
           <label>Code Name น้ำยา</label>
           <input type="text" id="hct_l2_code" class="code-input" placeholder="เช่น QC-L2-B">
         </div>
-        <div class="form-group">
-          <div class="level-l2">Level 2</div>
-          <label>Lot No. / วันหมดอายุ</label>
-          <input type="text" id="hct_l2_lot" placeholder="Lot No.">
-          <div style="margin-top:6px;"></div>
-          <input type="date" id="hct_l2_exp">
-        </div>
       </div>
     </div>
   </div>
 
-  <!-- Urine Protein -->
+  <!-- ─────────────────── Urine Protein ─────────────────── -->
   <div class="test-section upr">
     <div class="test-header">
       <div class="test-name">
@@ -658,6 +612,11 @@
       </label>
     </div>
     <div class="test-body" id="uprBody">
+      <!-- ✅ ใหม่: ชื่อเครื่องมือ/ยี่ห้อ -->
+      <div class="instrument-row">
+        <span class="instrument-label">🔧 ชื่อเครื่องมือ / ยี่ห้อ</span>
+        <input type="text" id="upr_instrument" placeholder="เช่น Combur-Test, Multistix">
+      </div>
       <div class="result-row">
         <div class="result-label">🔵 Level 1</div>
         <div class="form-group">
@@ -707,7 +666,7 @@
     </div>
   </div>
 
-  <!-- Urine Sugar -->
+  <!-- ─────────────────── Urine Sugar ─────────────────── -->
   <div class="test-section usu">
     <div class="test-header">
       <div class="test-name">
@@ -719,6 +678,11 @@
       </label>
     </div>
     <div class="test-body" id="usuBody">
+      <!-- ✅ ใหม่: ชื่อเครื่องมือ/ยี่ห้อ -->
+      <div class="instrument-row">
+        <span class="instrument-label">🔧 ชื่อเครื่องมือ / ยี่ห้อ</span>
+        <input type="text" id="usu_instrument" placeholder="เช่น Combur-Test, Multistix">
+      </div>
       <div class="result-row">
         <div class="result-label">🔵 Level 1</div>
         <div class="form-group">
@@ -768,7 +732,7 @@
     </div>
   </div>
 
-  <!-- UPT -->
+  <!-- ─────────────────── UPT ─────────────────── -->
   <div class="test-section upt">
     <div class="test-header">
       <div class="test-name">
@@ -780,6 +744,11 @@
       </label>
     </div>
     <div class="test-body" id="uptBody">
+      <!-- ✅ ใหม่: ชื่อเครื่องมือ/ยี่ห้อ -->
+      <div class="instrument-row">
+        <span class="instrument-label">🔧 ชื่อเครื่องมือ / ยี่ห้อ</span>
+        <input type="text" id="upt_instrument" placeholder="เช่น Sure-Vue hCG, Clearview hCG">
+      </div>
       <div class="result-row">
         <div class="result-label">🔵 Level 1</div>
         <div class="form-group">
@@ -848,11 +817,8 @@
 
   <div class="submit-bar">
     <button class="btn btn-outline" onclick="confirmClear()">🗑️ ล้างข้อมูล</button>
-    <button class="btn btn-primary" id="submitBtn" onclick="submitForm()">
-      💾 บันทึกข้อมูล
-    </button>
+    <button class="btn btn-primary" id="submitBtn" onclick="submitForm()">💾 บันทึกข้อมูล</button>
   </div>
-
   <div class="progress-bar" id="progressBar">
     <div class="progress-fill" id="progressFill"></div>
   </div>
@@ -862,12 +828,10 @@
 <script>
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrVP8sf3j9ljzBM-BRxJMAYOUTp_m9S7m4hlToZ3Abalmk-Xcyrj97EZNa4REM5iHe/exec';
 
-  // Set today's date
   const today = new Date().toISOString().split('T')[0];
   document.getElementById('sampleDate').value = today;
   document.getElementById('testDate').value = today;
 
-  // Toggle test sections
   ['dtx','hct','upr','usu','upt'].forEach(id => {
     document.getElementById(id+'Active').addEventListener('change', function() {
       const body = document.getElementById(id+'Body');
@@ -876,120 +840,68 @@
     });
   });
 
-  // File upload handling
   let selectedFiles = [];
   const uploadArea = document.getElementById('uploadArea');
-  const fileInput = document.getElementById('fileInput');
+  const fileInput  = document.getElementById('fileInput');
   const filePreview = document.getElementById('filePreview');
 
   uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
   uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
-  uploadArea.addEventListener('drop', e => {
-    e.preventDefault(); uploadArea.classList.remove('dragover');
-    handleFiles([...e.dataTransfer.files]);
-  });
+  uploadArea.addEventListener('drop', e => { e.preventDefault(); uploadArea.classList.remove('dragover'); handleFiles([...e.dataTransfer.files]); });
   fileInput.addEventListener('change', () => handleFiles([...fileInput.files]));
 
   function handleFiles(files) {
     files.forEach(file => {
       if (!file.type.startsWith('image/')) return;
       if (file.size > 10*1024*1024) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'ไฟล์ขนาดใหญ่เกินไป',
-          text: 'ไฟล์ ' + file.name + ' มีขนาดเกิน 10MB',
-          confirmButtonText: 'ตกลง',
-          confirmButtonColor: '#1a5276'
-        });
+        Swal.fire({ icon:'warning', title:'ไฟล์ขนาดใหญ่เกินไป', text:'ไฟล์ '+file.name+' มีขนาดเกิน 10MB', confirmButtonText:'ตกลง', confirmButtonColor:'#1a5276' });
         return;
       }
       selectedFiles.push(file);
-      const item = document.createElement('div');
-      item.className = 'file-item';
-      item.dataset.idx = selectedFiles.length - 1;
-      const img = document.createElement('img');
-      img.className = 'file-thumb';
-      img.src = URL.createObjectURL(file);
-      img.title = file.name;
-      const rm = document.createElement('div');
-      rm.className = 'file-remove';
-      rm.textContent = '×';
-      rm.onclick = () => { selectedFiles[item.dataset.idx] = null; item.remove(); };
-      item.appendChild(img); item.appendChild(rm);
-      filePreview.appendChild(item);
+      const item = document.createElement('div'); item.className='file-item'; item.dataset.idx=selectedFiles.length-1;
+      const img = document.createElement('img'); img.className='file-thumb'; img.src=URL.createObjectURL(file); img.title=file.name;
+      const rm = document.createElement('div'); rm.className='file-remove'; rm.textContent='×';
+      rm.onclick = () => { selectedFiles[item.dataset.idx]=null; item.remove(); };
+      item.appendChild(img); item.appendChild(rm); filePreview.appendChild(item);
     });
   }
 
-  // Confirm clear form
   async function confirmClear() {
-    const result = await Swal.fire({
-      title: 'ล้างข้อมูลทั้งหมด?',
-      text: 'ข้อมูลที่กรอกทั้งหมดจะถูกล้างออก',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#c0392b',
-      cancelButtonColor: '#5d7a8a',
-      confirmButtonText: '🗑️ ล้างข้อมูล',
-      cancelButtonText: 'ยกเลิก',
-      reverseButtons: true
-    });
+    const result = await Swal.fire({ title:'ล้างข้อมูลทั้งหมด?', text:'ข้อมูลที่กรอกทั้งหมดจะถูกล้างออก', icon:'warning', showCancelButton:true, confirmButtonColor:'#c0392b', cancelButtonColor:'#5d7a8a', confirmButtonText:'🗑️ ล้างข้อมูล', cancelButtonText:'ยกเลิก', reverseButtons:true });
     if (result.isConfirmed) clearForm();
   }
 
   async function submitForm() {
-    const agencyVal = document.getElementById('agency').value;
-    const sampleDate = document.getElementById('sampleDate').value;
-    const testDate = document.getElementById('testDate').value;
+    const agencyVal       = document.getElementById('agency').value;
+    const sampleDate      = document.getElementById('sampleDate').value;
+    const testDate        = document.getElementById('testDate').value;
     const sampleCondition = document.getElementById('sampleCondition').value;
-    const tester = document.getElementById('tester').value.trim();
+    const tester          = document.getElementById('tester').value.trim();
+    const testerPosition  = document.getElementById('testerPosition').value.trim();
+    const remark          = document.getElementById('remark').value.trim();
 
-    // Validation with SweetAlert2
-    if (!agencyVal) {
-      return Swal.fire({ icon: 'warning', title: 'กรุณาเลือกหน่วยงาน', confirmButtonText: 'ตกลง', confirmButtonColor: '#1a5276' });
-    }
-    if (!sampleDate) {
-      return Swal.fire({ icon: 'warning', title: 'กรุณาระบุวันที่รับตัวอย่าง', confirmButtonText: 'ตกลง', confirmButtonColor: '#1a5276' });
-    }
-    if (!testDate) {
-      return Swal.fire({ icon: 'warning', title: 'กรุณาระบุวันที่ทำการทดสอบ', confirmButtonText: 'ตกลง', confirmButtonColor: '#1a5276' });
-    }
-    if (!sampleCondition) {
-      return Swal.fire({ icon: 'warning', title: 'กรุณาเลือกสภาพตัวอย่าง', confirmButtonText: 'ตกลง', confirmButtonColor: '#1a5276' });
-    }
-    if (!tester) {
-      return Swal.fire({ icon: 'warning', title: 'กรุณาระบุชื่อผู้ทดสอบ', confirmButtonText: 'ตกลง', confirmButtonColor: '#1a5276' });
-    }
+    if (!agencyVal)        return Swal.fire({ icon:'warning', title:'กรุณาเลือกหน่วยงาน', confirmButtonText:'ตกลง', confirmButtonColor:'#1a5276' });
+    if (!sampleDate)       return Swal.fire({ icon:'warning', title:'กรุณาระบุวันที่รับตัวอย่าง', confirmButtonText:'ตกลง', confirmButtonColor:'#1a5276' });
+    if (!testDate)         return Swal.fire({ icon:'warning', title:'กรุณาระบุวันที่ทำการทดสอบ', confirmButtonText:'ตกลง', confirmButtonColor:'#1a5276' });
+    if (!sampleCondition)  return Swal.fire({ icon:'warning', title:'กรุณาเลือกสภาพตัวอย่าง', confirmButtonText:'ตกลง', confirmButtonColor:'#1a5276' });
+    if (!tester)           return Swal.fire({ icon:'warning', title:'กรุณาระบุชื่อผู้ทดสอบ', confirmButtonText:'ตกลง', confirmButtonColor:'#1a5276' });
 
-    // Confirm before submit
     const confirm = await Swal.fire({
       title: 'ยืนยันการบันทึกข้อมูล',
-      html: `
-        <div style="text-align:left;font-size:14px;line-height:2;">
-          <b>🏥 หน่วยงาน:</b> ${agencyVal}<br>
-          <b>📅 วันที่รับตัวอย่าง:</b> ${sampleDate}<br>
-          <b>🧪 วันที่ทดสอบ:</b> ${testDate}<br>
-          <b>👤 ผู้ทดสอบ:</b> ${tester}
-        </div>`,
-      icon: 'question',
-      showCancelButton: true,
-      confirmButtonColor: '#1a5276',
-      cancelButtonColor: '#5d7a8a',
-      confirmButtonText: '✅ ยืนยันบันทึก',
-      cancelButtonText: 'ยกเลิก',
-      reverseButtons: true
+      html: `<div style="text-align:left;font-size:14px;line-height:2;">
+        <b>🏥 หน่วยงาน:</b> ${agencyVal}<br>
+        <b>📅 วันที่รับตัวอย่าง:</b> ${sampleDate}<br>
+        <b>🧪 วันที่ทดสอบ:</b> ${testDate}<br>
+        <b>👤 ผู้ทดสอบ:</b> ${tester}${testerPosition ? ' ('+testerPosition+')' : ''}
+        ${remark ? '<br><b>📝 หมายเหตุ:</b> '+remark : ''}
+      </div>`,
+      icon: 'question', showCancelButton: true,
+      confirmButtonColor:'#1a5276', cancelButtonColor:'#5d7a8a',
+      confirmButtonText:'✅ ยืนยันบันทึก', cancelButtonText:'ยกเลิก', reverseButtons:true
     });
-
     if (!confirm.isConfirmed) return;
 
-    // Show loading
-    Swal.fire({
-      title: 'กำลังบันทึกข้อมูล...',
-      html: '<div id="swal-progress-text" style="font-size:14px;color:#5d7a8a;margin-top:8px;">กำลังเตรียมข้อมูล...</div>',
-      allowOutsideClick: false,
-      allowEscapeKey: false,
-      showConfirmButton: false,
-      didOpen: () => { Swal.showLoading(); }
-    });
+    Swal.fire({ title:'กำลังบันทึกข้อมูล...', html:'<div id="swal-progress-text" style="font-size:14px;color:#5d7a8a;margin-top:8px;">กำลังเตรียมข้อมูล...</div>', allowOutsideClick:false, allowEscapeKey:false, showConfirmButton:false, didOpen:()=>{ Swal.showLoading(); } });
 
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
@@ -1000,23 +912,34 @@
       const gr = name => { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; };
 
       const payload = {
-        agency: agencyVal, sampleDate, testDate, sampleCondition, tester,
+        agency: agencyVal, sampleDate, testDate, sampleCondition,
+        tester, testerPosition, remark,
+        // DTX
+        dtx_instrument: gv('dtx_instrument'),
         dtx_l1: document.getElementById('dtxActive').checked ? gv('dtx_l1') : '',
         dtx_l1_code: gv('dtx_l1_code'), dtx_l1_lot: gv('dtx_l1_lot'), dtx_l1_exp: gv('dtx_l1_exp'),
         dtx_l2: document.getElementById('dtxActive').checked ? gv('dtx_l2') : '',
         dtx_l2_code: gv('dtx_l2_code'), dtx_l2_lot: gv('dtx_l2_lot'), dtx_l2_exp: gv('dtx_l2_exp'),
+        // HCT (ไม่มี lot/exp)
+        hct_instrument: gv('hct_instrument'),
         hct_l1: document.getElementById('hctActive').checked ? gv('hct_l1') : '',
-        hct_l1_code: gv('hct_l1_code'), hct_l1_lot: gv('hct_l1_lot'), hct_l1_exp: gv('hct_l1_exp'),
+        hct_l1_code: gv('hct_l1_code'),
         hct_l2: document.getElementById('hctActive').checked ? gv('hct_l2') : '',
-        hct_l2_code: gv('hct_l2_code'), hct_l2_lot: gv('hct_l2_lot'), hct_l2_exp: gv('hct_l2_exp'),
+        hct_l2_code: gv('hct_l2_code'),
+        // Urine Protein
+        upr_instrument: gv('upr_instrument'),
         upr_l1: document.getElementById('uprActive').checked ? gr('upr_l1') : '',
         upr_l1_code: gv('upr_l1_code'), upr_l1_lot: gv('upr_l1_lot'), upr_l1_exp: gv('upr_l1_exp'),
         upr_l2: document.getElementById('uprActive').checked ? gr('upr_l2') : '',
         upr_l2_code: gv('upr_l2_code'), upr_l2_lot: gv('upr_l2_lot'), upr_l2_exp: gv('upr_l2_exp'),
+        // Urine Sugar
+        usu_instrument: gv('usu_instrument'),
         usu_l1: document.getElementById('usuActive').checked ? gr('usu_l1') : '',
         usu_l1_code: gv('usu_l1_code'), usu_l1_lot: gv('usu_l1_lot'), usu_l1_exp: gv('usu_l1_exp'),
         usu_l2: document.getElementById('usuActive').checked ? gr('usu_l2') : '',
         usu_l2_code: gv('usu_l2_code'), usu_l2_lot: gv('usu_l2_lot'), usu_l2_exp: gv('usu_l2_exp'),
+        // UPT
+        upt_instrument: gv('upt_instrument'),
         upt_l1: document.getElementById('uptActive').checked ? gr('upt_l1') : '',
         upt_l1_code: gv('upt_l1_code'), upt_l1_lot: gv('upt_l1_lot'), upt_l1_exp: gv('upt_l1_exp'),
         upt_l2: document.getElementById('uptActive').checked ? gr('upt_l2') : '',
@@ -1032,10 +955,7 @@
         const file = files[i];
         updateSwalText(`กำลังอัปโหลดรูปภาพ ${i+1}/${files.length}...`);
         const base64 = await fileToBase64(file);
-        const resp = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action:'uploadImage', filename:file.name, mimeType:file.type, base64data:base64.split(',')[1], subfolder })
-        });
+        const resp = await fetch(APPS_SCRIPT_URL, { method:'POST', body: JSON.stringify({ action:'uploadImage', filename:file.name, mimeType:file.type, base64data:base64.split(',')[1], subfolder }) });
         const result = await resp.json();
         if (result.success) imageLinks.push(result.fileUrl);
         showProgress(25 + Math.round((i+1)/files.length*50));
@@ -1045,109 +965,79 @@
       updateSwalText('กำลังบันทึกข้อมูลลง Google Sheet...');
       showProgress(80);
 
-      const sheetResp = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action:'submitData', payload })
-      });
+      const sheetResp = await fetch(APPS_SCRIPT_URL, { method:'POST', body: JSON.stringify({ action:'submitData', payload }) });
       const sheetResult = await sheetResp.json();
       showProgress(100);
 
       if (sheetResult.success) {
         Swal.fire({
-          icon: 'success',
-          title: 'บันทึกข้อมูลสำเร็จ! 🎉',
-          html: `
-            <div style="font-size:14px;color:#5d7a8a;line-height:1.8;">
-              <b>${agencyVal}</b><br>
-              ข้อมูลถูกส่งไปยัง Google Sheet เรียบร้อยแล้ว
-              ${imageLinks.length > 0 ? `<br>📷 อัปโหลดรูปภาพ <b>${imageLinks.length}</b> ไฟล์` : ''}
-            </div>`,
-          confirmButtonText: '➕ บันทึกรายการใหม่',
-          showDenyButton: true,
-          denyButtonText: '✔️ เสร็จสิ้น',
-          confirmButtonColor: '#1a5276',
-          denyButtonColor: '#148f77',
-          reverseButtons: true
-        }).then(result => {
-          if (result.isConfirmed) clearForm();
-        });
+          icon:'success', title:'บันทึกข้อมูลสำเร็จ! 🎉',
+          html:`<div style="font-size:14px;color:#5d7a8a;line-height:1.8;"><b>${agencyVal}</b><br>ข้อมูลถูกส่งไปยัง Google Sheet เรียบร้อยแล้ว${imageLinks.length>0?`<br>📷 อัปโหลดรูปภาพ <b>${imageLinks.length}</b> ไฟล์`:''}</div>`,
+          confirmButtonText:'➕ บันทึกรายการใหม่', showDenyButton:true, denyButtonText:'✔️ เสร็จสิ้น',
+          confirmButtonColor:'#1a5276', denyButtonColor:'#148f77', reverseButtons:true
+        }).then(result => { if (result.isConfirmed) clearForm(); });
       } else {
-        Swal.fire({
-          icon: 'error',
-          title: 'เกิดข้อผิดพลาด',
-          text: sheetResult.error || 'ไม่สามารถบันทึกข้อมูลได้',
-          confirmButtonText: 'ตกลง',
-          confirmButtonColor: '#c0392b'
-        });
+        Swal.fire({ icon:'error', title:'เกิดข้อผิดพลาด', text: sheetResult.error||'ไม่สามารถบันทึกข้อมูลได้', confirmButtonText:'ตกลง', confirmButtonColor:'#c0392b' });
       }
     } catch(err) {
-      Swal.fire({
-        icon: 'error',
-        title: 'เกิดข้อผิดพลาดในการเชื่อมต่อ',
-        html: `<div style="font-size:13px;color:#5d7a8a;">${err.message}</div>`,
-        confirmButtonText: 'ตกลง',
-        confirmButtonColor: '#c0392b'
-      });
+      Swal.fire({ icon:'error', title:'เกิดข้อผิดพลาดในการเชื่อมต่อ', html:`<div style="font-size:13px;color:#5d7a8a;">${err.message}</div>`, confirmButtonText:'ตกลง', confirmButtonColor:'#c0392b' });
     } finally {
       btn.disabled = false;
-      setTimeout(() => {
-        document.getElementById('progressBar').style.display = 'none';
-        document.getElementById('progressFill').style.width = '0%';
-      }, 1500);
+      setTimeout(() => { document.getElementById('progressBar').style.display='none'; document.getElementById('progressFill').style.width='0%'; }, 1500);
     }
   }
 
-  function updateSwalText(msg) {
-    const el = document.getElementById('swal-progress-text');
-    if (el) el.textContent = msg;
-  }
+  function updateSwalText(msg) { const el = document.getElementById('swal-progress-text'); if(el) el.textContent=msg; }
 
   function fileToBase64(file) {
-    return new Promise((res,rej) => {
-      const r = new FileReader();
-      r.onload = () => res(r.result);
-      r.onerror = rej;
-      r.readAsDataURL(file);
-    });
+    return new Promise((res,rej) => { const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); });
   }
 
   function showProgress(pct) {
-    document.getElementById('progressBar').style.display = 'block';
-    document.getElementById('progressFill').style.width = pct+'%';
+    document.getElementById('progressBar').style.display='block';
+    document.getElementById('progressFill').style.width=pct+'%';
   }
 
   function clearForm() {
-    document.getElementById('agency').value = '';
-    document.getElementById('sampleDate').value = today;
-    document.getElementById('testDate').value = today;
-    document.getElementById('sampleCondition').value = '';
-    document.getElementById('tester').value = '';
-    ['dtx','hct'].forEach(id => {
-      ['l1','l2'].forEach(l => {
-        document.getElementById(id+'_'+l).value = '';
-        document.getElementById(id+'_'+l+'_code').value = '';
-        document.getElementById(id+'_'+l+'_lot').value = '';
-        document.getElementById(id+'_'+l+'_exp').value = '';
-      });
-    });
-    ['upr','usu','upt'].forEach(id => {
-      document.querySelectorAll(`input[name="${id}_l1"],input[name="${id}_l2"]`).forEach(r => r.checked = false);
-      ['l1','l2'].forEach(l => {
-        document.getElementById(id+'_'+l+'_code').value = '';
-        document.getElementById(id+'_'+l+'_lot').value = '';
-        document.getElementById(id+'_'+l+'_exp').value = '';
-      });
-    });
-    selectedFiles = [];
-    document.getElementById('filePreview').innerHTML = '';
+    document.getElementById('agency').value='';
+    document.getElementById('sampleDate').value=today;
+    document.getElementById('testDate').value=today;
+    document.getElementById('sampleCondition').value='';
+    document.getElementById('tester').value='';
+    document.getElementById('testerPosition').value='';
+    document.getElementById('remark').value='';
 
-    Swal.fire({
-      icon: 'success',
-      title: 'ล้างข้อมูลเรียบร้อย',
-      timer: 1500,
-      showConfirmButton: false,
-      timerProgressBar: true
+    // DTX
+    ['l1','l2'].forEach(l => {
+      document.getElementById('dtx_'+l).value='';
+      document.getElementById('dtx_'+l+'_code').value='';
+      document.getElementById('dtx_'+l+'_lot').value='';
+      document.getElementById('dtx_'+l+'_exp').value='';
     });
+    document.getElementById('dtx_instrument').value='';
+
+    // HCT (ไม่มี lot/exp)
+    ['l1','l2'].forEach(l => {
+      document.getElementById('hct_'+l).value='';
+      document.getElementById('hct_'+l+'_code').value='';
+    });
+    document.getElementById('hct_instrument').value='';
+
+    // UPR, USU, UPT
+    ['upr','usu','upt'].forEach(id => {
+      document.querySelectorAll(`input[name="${id}_l1"],input[name="${id}_l2"]`).forEach(r=>r.checked=false);
+      ['l1','l2'].forEach(l => {
+        document.getElementById(id+'_'+l+'_code').value='';
+        document.getElementById(id+'_'+l+'_lot').value='';
+        document.getElementById(id+'_'+l+'_exp').value='';
+      });
+      document.getElementById(id+'_instrument').value='';
+    });
+
+    selectedFiles=[];
+    document.getElementById('filePreview').innerHTML='';
+
+    Swal.fire({ icon:'success', title:'ล้างข้อมูลเรียบร้อย', timer:1500, showConfirmButton:false, timerProgressBar:true });
   }
 </script>
 </body>
